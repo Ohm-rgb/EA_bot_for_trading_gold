@@ -1,0 +1,11 @@
+﻿logs/*.json
+logs/*.log
+__pycache__/
+*.py[cod]
+env/
+venv/
+*.ex4
+*.ex5
+.env
+.vscode/
+.idea/

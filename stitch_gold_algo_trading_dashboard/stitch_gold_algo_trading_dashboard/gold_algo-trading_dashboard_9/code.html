@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gold Algo-Trading Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee7c",
+                        "primary-hover": "#22c565",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#111814",
+                        "surface-dark": "#1a2620",
+                        "surface-darker": "#15201a",
+                        "accent-red": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111814; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #28392f; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b5445; 
+        }
+        
+        .glass-panel {
+            background: rgba(26, 38, 32, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(43, 238, 124, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between border-b border-white/5 bg-surface-darker px-6 py-4 z-20">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-xl bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">candlestick_chart</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-white leading-none">GoldBot <span class="text-primary">v1.0</span></h1>
+<p class="text-xs text-gray-400 font-medium tracking-wide uppercase mt-1">Algo-Trading Dashboard</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-3">
+<div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-surface-dark border border-white/5">
+<span class="material-symbols-outlined text-gray-400 text-sm">payments</span>
+<span class="text-sm text-gray-400 font-medium">Balance:</span>
+<span class="text-sm font-bold text-white tracking-wide">$10,450.00</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-surface-dark border border-white/5 animate-pulse">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+<span class="text-sm text-gray-400 font-medium">XAU/USD:</span>
+<span class="text-sm font-bold text-primary tracking-wide">$2034.50</span>
+</div>
+</div>
+<div class="h-10 w-10 rounded-full bg-surface-dark border border-white/10 flex items-center justify-center cursor-pointer hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-gray-400">settings</span>
+</div>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-primary/30" data-alt="User avatar profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCgixzmkvgjXkULvbCUOl_gyBCsWzZg0rRjpcDmZCfNFqY7-ulerPy_Y1j-siQu67r6ktCSqRZ6j_RZHIRMFGyZPbhbvjrRjfw05AwrlIlW-mCg99OhwZmOdyHHSnPtjyJX_J4xFKWV_Ej7YkKyu0rTc5tU-zMewxkLs_8XYxOQ0vvwf5n51_vwgk4OXQJJoyMuk9cQMibQl0rKrBvvaIQAc8okweBUbIhea9ClBUKbGi22iS_5VVk-IdO8B7w1sbQnTtaP2j-c5Fs");'></div>
+</div>
+</header>
+<!-- Main Content Grid -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Section: Chart & Log (Flexible width) -->
+<main class="flex-1 flex flex-col min-w-0 border-r border-white/5">
+<!-- Section 1: The Vision (Chart) -->
+<section class="flex-1 flex flex-col min-h-0 relative group p-6 pb-0">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none opacity-20"></div>
+<!-- Chart Header Controls -->
+<div class="flex items-center justify-between mb-4 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">visibility</span>
+                            The Vision
+                        </h2>
+<div class="h-6 w-px bg-white/10 mx-2"></div>
+<div class="flex bg-surface-dark rounded-lg p-1 border border-white/5">
+<button class="px-3 py-1 rounded-md text-xs font-bold bg-primary text-background-dark shadow-sm transition-all">1m</button>
+<button class="px-3 py-1 rounded-md text-xs font-medium text-gray-400 hover:text-white transition-all">5m</button>
+<button class="px-3 py-1 rounded-md text-xs font-medium text-gray-400 hover:text-white transition-all">1H</button>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-dark border border-white/10 hover:border-primary/50 text-xs font-medium text-primary transition-all">
+<span class="material-symbols-outlined text-sm">show_chart</span>
+                            RSI
+                        </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-dark border border-white/10 hover:border-primary/50 text-xs font-medium text-gray-400 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">waterfall_chart</span>
+                            EMA
+                        </button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-dark border border-white/10 hover:border-primary/50 text-xs font-medium text-gray-400 hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">bar_chart</span>
+                            MACD
+                        </button>
+</div>
+</div>
+<!-- Chart Canvas Area -->
+<div class="flex-1 rounded-xl border border-white/10 bg-surface-darker relative overflow-hidden shadow-2xl">
+<!-- Background Grid -->
+<div class="absolute inset-0 z-0" style="background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Chart SVG Placeholder -->
+<div class="absolute inset-0 z-10 p-4 flex flex-col justify-end">
+<div class="flex-1 relative w-full h-full">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2bee7c" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#2bee7c" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Candlestick Simulation (simplified as paths for visual demo) -->
+<path d="M0,350 Q150,320 250,280 T450,250 T650,180 T850,200 T1000,120" fill="url(#chartGradient)" stroke="none"></path>
+<path d="M0,350 Q150,320 250,280 T450,250 T650,180 T850,200 T1000,120" fill="none" stroke="#2bee7c" stroke-width="2"></path>
+<!-- Simulated Candles -->
+<rect fill="#2bee7c" height="60" rx="2" width="8" x="800" y="160"></rect>
+<line stroke="#2bee7c" stroke-width="1" x1="804" x2="804" y1="140" y2="230"></line>
+<rect fill="#ef4444" height="30" rx="2" width="8" x="830" y="190"></rect>
+<line stroke="#ef4444" stroke-width="1" x1="834" x2="834" y1="180" y2="230"></line>
+<rect fill="#2bee7c" height="80" rx="2" width="8" x="860" y="150"></rect>
+<line stroke="#2bee7c" stroke-width="1" x1="864" x2="864" y1="130" y2="240"></line>
+<rect fill="#2bee7c" height="40" rx="2" width="8" x="890" y="140"></rect>
+<!-- Current Price Line -->
+<line opacity="0.5" stroke="#2bee7c" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="1000" y1="120" y2="120"></line>
+<rect fill="#2bee7c" height="20" rx="4" width="80" x="920" y="110"></rect>
+<text fill="#111814" font-size="12" font-weight="bold" text-anchor="middle" x="960" y="124">$2034.50</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: The Log (Table) -->
+<section class="h-64 flex-none flex flex-col p-6 pt-4 border-t border-white/5 bg-surface-darker/50">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-base">history</span>
+                        Trade History
+                    </h3>
+<button class="text-xs text-primary hover:underline">Export CSV</button>
+</div>
+<div class="flex-1 overflow-auto rounded-lg border border-white/5 bg-surface-dark">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-surface-darker sticky top-0 z-10">
+<tr>
+<th class="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wider">Open Time</th>
+<th class="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wider">Type</th>
+<th class="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wider">Price</th>
+<th class="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wider">P/L</th>
+<th class="px-4 py-3 font-medium text-gray-500 text-xs uppercase tracking-wider text-right">Balance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 font-mono">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 text-gray-300">2023-10-24 14:32:01</td>
+<td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary uppercase">Buy</span></td>
+<td class="px-4 py-3 text-white">2034.10</td>
+<td class="px-4 py-3 text-primary font-bold">+$45.00</td>
+<td class="px-4 py-3 text-gray-300 text-right">$10,495.00</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 text-gray-300">2023-10-24 14:15:45</td>
+<td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-accent-red/20 text-accent-red uppercase">Sell</span></td>
+<td class="px-4 py-3 text-white">2032.50</td>
+<td class="px-4 py-3 text-accent-red font-bold">-$12.50</td>
+<td class="px-4 py-3 text-gray-300 text-right">$10,450.00</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 text-gray-300">2023-10-24 13:50:22</td>
+<td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary uppercase">Buy</span></td>
+<td class="px-4 py-3 text-white">2028.00</td>
+<td class="px-4 py-3 text-primary font-bold">+$120.00</td>
+<td class="px-4 py-3 text-gray-300 text-right">$10,462.50</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-4 py-3 text-gray-300">2023-10-24 12:10:05</td>
+<td class="px-4 py-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary uppercase">Buy</span></td>
+<td class="px-4 py-3 text-white">2025.15</td>
+<td class="px-4 py-3 text-primary font-bold">+$85.40</td>
+<td class="px-4 py-3 text-gray-300 text-right">$10,342.50</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Right Section: The Commander (Sidebar) -->
+<aside class="w-80 md:w-96 flex-none bg-surface-darker border-l border-white/5 flex flex-col overflow-y-auto">
+<div class="p-6">
+<h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+                    The Commander
+                </h2>
+<!-- Strategy Card -->
+<div class="mb-6">
+<div class="flex items-center justify-between mb-3">
+<label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Strategy Logic</label>
+<span class="material-symbols-outlined text-gray-500 text-sm">psychology</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-dark border border-white/5 space-y-4">
+<div class="relative">
+<select class="w-full bg-background-dark text-white text-sm rounded-lg border-white/10 focus:border-primary focus:ring-primary py-2.5 pl-3 pr-10 appearance-none cursor-pointer">
+<option>RSI &lt; 30 → Buy</option>
+<option>RSI &gt; 70 → Sell</option>
+<option>EMA Cross (9/21)</option>
+<option>MACD Reversal</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-xs text-gray-400 bg-background-dark/50 p-2 rounded border border-white/5">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<span>Triggers when RSI dips below oversold zone.</span>
+</div>
+</div>
+</div>
+<!-- Risk Management Card -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-3">
+<label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Risk Management</label>
+<span class="material-symbols-outlined text-gray-500 text-sm">shield</span>
+</div>
+<div class="p-4 rounded-xl bg-surface-dark border border-white/5 space-y-4">
+<!-- Lot Size -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-gray-300">Lot Size</span>
+<span class="text-gray-500">Units</span>
+</div>
+<div class="flex rounded-lg bg-background-dark border border-white/10 overflow-hidden">
+<button class="px-3 hover:bg-white/5 text-gray-400 hover:text-white border-r border-white/10">-</button>
+<input class="w-full bg-transparent border-none text-center text-white text-sm focus:ring-0 p-2 font-mono" readonly="" type="text" value="0.10"/>
+<button class="px-3 hover:bg-white/5 text-gray-400 hover:text-white border-l border-white/10">+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Stop Loss -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-gray-300">Stop Loss</span>
+<span class="text-gray-500">Pips</span>
+</div>
+<div class="flex rounded-lg bg-background-dark border border-white/10 overflow-hidden">
+<input class="w-full bg-transparent border-none text-center text-white text-sm focus:ring-0 p-2 font-mono" type="number" value="20"/>
+</div>
+</div>
+<!-- Take Profit -->
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-gray-300">Take Profit</span>
+<span class="text-gray-500">Pips</span>
+</div>
+<div class="flex rounded-lg bg-background-dark border border-white/10 overflow-hidden">
+<input class="w-full bg-transparent border-none text-center text-white text-sm focus:ring-0 p-2 font-mono" type="number" value="40"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bot Control & Status -->
+<div class="mt-auto">
+<div class="p-5 rounded-xl bg-surface-dark border border-white/10 shadow-lg relative overflow-hidden">
+<!-- Status Badge -->
+<div class="flex items-center justify-between mb-6">
+<span class="text-sm font-medium text-gray-400">System Status</span>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-xs font-bold text-primary uppercase tracking-wide">Running</span>
+</div>
+</div>
+<!-- Control Buttons -->
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center gap-1 h-20 rounded-lg bg-surface-darker border border-accent-red/30 hover:bg-accent-red/10 group transition-all">
+<span class="material-symbols-outlined text-accent-red group-hover:scale-110 transition-transform">stop_circle</span>
+<span class="text-xs font-bold text-accent-red">STOP BOT</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 h-20 rounded-lg bg-primary text-surface-darker hover:bg-primary-hover shadow-[0_0_15px_rgba(43,238,124,0.3)] hover:shadow-[0_0_25px_rgba(43,238,124,0.5)] transition-all transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined font-bold">play_circle</span>
+<span class="text-xs font-bold">START BOT</span>
+</button>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="mt-6 text-center">
+<p class="text-[10px] text-gray-600">Connected to: <span class="text-gray-500">MetaTrader 5 (Demo)</span></p>
+<p class="text-[10px] text-gray-600 mt-1">Latency: <span class="text-primary">24ms</span></p>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>
